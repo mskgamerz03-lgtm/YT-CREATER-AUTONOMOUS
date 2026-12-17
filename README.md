@@ -92,8 +92,11 @@ source code and public Supabase configuration belong here.
 
 Enable GitHub Actions for the repository. Schedules use UTC. Scheduled jobs do
 not run until the secrets, Supabase schema, OAuth consent, channel, and API
-access are correctly configured. A first manual run is available from the
-Actions tab after setup.
+access are correctly configured. The jobs are intentionally gated while
+`AUTOMATION_ENABLED` is unset. After all of the above is configured, add the
+Actions **repository variable** `AUTOMATION_ENABLED` with value `true`; that
+activates both schedules, including public daily publishing. A first manual run
+is available from the Actions tab after setup.
 
 ### 4. Host and open the web app
 
