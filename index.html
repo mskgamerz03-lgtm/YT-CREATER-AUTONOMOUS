@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f7f2">
+    <meta name="description" content="A parent-first studio for planning kid-friendly YouTube Shorts.">
+    <title>TinyTales Studio</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#home" aria-label="TinyTales Studio home">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <span>TinyTales<span class="brand-light"> Studio</span></span>
+        </a>
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="nav-list">
+          <a class="nav-link active" href="#home" data-page="home"><span>⌂</span> Overview</a>
+          <a class="nav-link" href="#drafts" data-page="drafts"><span>▤</span> Draft library <span id="nav-draft-count" class="nav-count">0</span></a>
+          <a class="nav-link" href="#report" data-page="report"><span>◷</span> Weekly report</a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="parent-note">
+            <span class="note-icon">♡</span>
+            <strong>Made for little viewers</strong>
+            <p>Every idea waits for a grown-up review before it goes anywhere.</p>
+          </div>
+          <div class="profile">
+            <div class="avatar">P</div>
+            <div><strong>Parent workspace</strong><small>Private on this device</small></div>
+            <span class="profile-dots">···</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="mobile-brand" id="mobile-menu" aria-label="Toggle navigation">☰ <strong>TinyTales</strong></button>
+          <div class="topbar-right">
+            <span class="local-status"><i></i> Saved on this device</span>
+            <button class="icon-button" id="install-button" hidden aria-label="Install app">⇩</button>
+            <div class="avatar avatar-small">P</div>
+          </div>
+        </header>
+
+        <section class="page active" id="page-home" aria-labelledby="welcome-title">
+          <div class="welcome-row">
+            <div>
+              <p class="eyebrow" id="today-label">YOUR CREATOR SPACE</p>
+              <h1 id="welcome-title">A little magic, <span>made thoughtfully.</span></h1>
+              <p class="subheading">Plan curious, kind and age-friendly Shorts—one small story at a time.</p>
+            </div>
+            <button class="button button-primary" data-create>＋ <span>Make a new idea</span></button>
+          </div>
+
+          <div class="hero-card">
+            <div class="hero-copy">
+              <span class="hero-pill"><span>✦</span> TODAY'S CREATOR NOTE</span>
+              <h2>Big curiosity.<br>Small-screen stories.</h2>
+              <p>Start with one wonder, keep it gentle, and let a grown-up check the facts before sharing.</p>
+              <button class="button button-light" data-create>Start a new draft <span>→</span></button>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="sun"></div><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div>
+              <div class="hill hill-back"></div><div class="hill hill-front"></div>
+              <div class="star star-one">✦</div><div class="star star-two">✧</div>
+              <div class="planet"><span></span></div>
+            </div>
+          </div>
+
+          <div class="section-heading">
+            <div><p class="eyebrow">YOUR LITTLE STUDIO</p><h2>At a glance</h2></div>
+            <a class="text-link" href="#report" data-page-link="report">This week's report <span>→</span></a>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card"><span class="stat-icon mint">▤</span><div class="stat-label">Ideas created</div><strong id="stat-ideas">0</strong><small>Ready to grow into stories</small></article>
+            <article class="stat-card"><span class="stat-icon peach">◷</span><div class="stat-label">Needs your review</div><strong id="stat-review">0</strong><small>Nothing is published automatically</small></article>
+            <article class="stat-card"><span class="stat-icon lavender">♡</span><div class="stat-label">Parent approved</div><strong id="stat-approved">0</strong><small>Approval stays on this device</small></article>
+          </div>
+
+          <div class="section-heading recent-heading">
+            <div><p class="eyebrow">A PLACE TO BEGIN</p><h2>Recent ideas</h2></div>
+            <a class="text-link" href="#drafts" data-page-link="drafts">View all <span>→</span></a>
+          </div>
+          <div id="recent-list" class="draft-list"></div>
+        </section>
+
+        <section class="page" id="page-drafts" aria-labelledby="drafts-title">
+          <div class="page-title-row"><div><p class="eyebrow">YOUR LIBRARY</p><h1 id="drafts-title">Draft library</h1><p class="subheading">Your ideas stay private in this browser until you choose what to do next.</p></div><button class="button button-primary" data-create>＋ New idea</button></div>
+          <div class="filter-row">
+            <label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Search your ideas" aria-label="Search drafts"></label>
+            <select id="filter-select" aria-label="Filter drafts"><option value="all">All ideas</option><option value="review">Needs review</option><option value="approved">Parent approved</option></select>
+          </div>
+          <div id="all-drafts" class="draft-list"></div>
+        </section>
+
+        <section class="page" id="page-report" aria-labelledby="report-title">
+          <div class="page-title-row"><div><p class="eyebrow">A GENTLE CHECK-IN</p><h1 id="report-title">Weekly report</h1><p class="subheading" id="report-dates">A look at the ideas you've saved this week.</p></div><span class="report-badge">Updated just now</span></div>
+          <div class="report-banner"><div class="report-spark">✦</div><div><h2>Small steps count.</h2><p>This report uses only drafts saved in this browser. No channel data is connected.</p></div></div>
+          <div class="stats-grid report-stats">
+            <article class="stat-card"><span class="stat-icon mint">▤</span><div class="stat-label">Ideas this week</div><strong id="report-created">0</strong><small>Created in the last 7 days</small></article>
+            <article class="stat-card"><span class="stat-icon peach">◷</span><div class="stat-label">Waiting for review</div><strong id="report-review">0</strong><small>Parent review is always needed</small></article>
+            <article class="stat-card"><span class="stat-icon lavender">✓</span><div class="stat-label">Reviewed this week</div><strong id="report-approved">0</strong><small>Approved in the last 7 days</small></article>
+          </div>
+          <div class="report-content-grid">
+            <article class="panel"><div class="panel-heading"><div><p class="eyebrow">YOUR RHYTHM</p><h2>Ideas by day</h2></div><span class="soft-label">Last 7 days</span></div><div id="week-chart" class="week-chart"></div></article>
+            <article class="panel values-panel"><p class="eyebrow">A KIND REMINDER</p><h2>Keep it safe & sweet</h2><ul><li>Check facts with a trusted source.</li><li>Keep names, faces and personal details private.</li><li>Watch the finished video together before sharing.</li></ul></article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="draft-dialog" aria-labelledby="dialog-title">
+      <form id="draft-form" method="dialog">
+        <div class="dialog-header"><div><p class="eyebrow">A NEW LITTLE IDEA</p><h2 id="dialog-title">What shall we dream up?</h2></div><button class="close-button" type="button" id="close-dialog" aria-label="Close">×</button></div>
+        <div class="form-grid">
+          <label>Video style<select id="idea-type"><option value="fact">Curious fact</option><option value="cartoon">Cartoon story</option></select></label>
+          <label>Age range<select id="age-range"><option>4–6 years</option><option>7–9 years</option><option>10–12 years</option></select></label>
+          <label class="full-field">Idea or topic<input id="topic-input" required maxlength="100" placeholder="e.g. Why do the moon's shapes change?"></label>
+          <label class="full-field" id="claim-field">Fact to check<textarea id="claim-input" rows="3" maxlength="400" placeholder="Write the fact in simple words. A parent should verify it."></textarea></label>
+          <label class="full-field" id="source-field">Trusted source (for fact videos)<input id="source-input" maxlength="200" placeholder="Book title, museum, or trusted website"></label>
+          <label class="full-field" id="story-field" hidden>Story idea<textarea id="story-input" rows="3" maxlength="400" placeholder="A friendly character discovers something kind or curious..."></textarea></label>
+          <label class="check-row full-field"><input type="checkbox" id="privacy-check"><span>I confirm this draft has no child's name, face, voice, location or private details.</span></label>
+        </div>
+        <p class="form-note">This creates a planning draft only. It will not make a video or upload anything.</p>
+        <div class="dialog-actions"><button type="button" class="button button-secondary" id="cancel-dialog">Cancel</button><button type="submit" class="button button-primary">Save draft <span>→</span></button></div>
+      </form>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
