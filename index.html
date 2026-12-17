@@ -27,11 +27,11 @@
           <div class="parent-note">
             <span class="note-icon">♡</span>
             <strong>Made for little viewers</strong>
-            <p>Every idea waits for a grown-up review before it goes anywhere.</p>
+            <p>Scheduled Shorts publish automatically after checks. Review your channel regularly.</p>
           </div>
           <div class="profile">
             <div class="avatar">P</div>
-            <div><strong>Parent workspace</strong><small>Private on this device</small></div>
+            <div><strong id="profile-name">Parent workspace</strong><small id="profile-sync">Private on this device</small></div>
             <span class="profile-dots">···</span>
           </div>
         </div>
@@ -41,7 +41,8 @@
         <header class="topbar">
           <button class="mobile-brand" id="mobile-menu" aria-label="Toggle navigation">☰ <strong>TinyTales</strong></button>
           <div class="topbar-right">
-            <span class="local-status"><i></i> Saved on this device</span>
+            <span class="local-status" id="sync-status"><i></i> Saved on this device</span>
+            <button class="button button-secondary account-button" id="account-button">Connect account</button>
             <button class="icon-button" id="install-button" hidden aria-label="Install app">⇩</button>
             <div class="avatar avatar-small">P</div>
           </div>
@@ -78,7 +79,7 @@
           </div>
           <div class="stats-grid">
             <article class="stat-card"><span class="stat-icon mint">▤</span><div class="stat-label">Ideas created</div><strong id="stat-ideas">0</strong><small>Ready to grow into stories</small></article>
-            <article class="stat-card"><span class="stat-icon peach">◷</span><div class="stat-label">Needs your review</div><strong id="stat-review">0</strong><small>Nothing is published automatically</small></article>
+            <article class="stat-card"><span class="stat-icon peach">◷</span><div class="stat-label">Drafts to review</div><strong id="stat-review">0</strong><small>Your local draft review status</small></article>
             <article class="stat-card"><span class="stat-icon lavender">♡</span><div class="stat-label">Parent approved</div><strong id="stat-approved">0</strong><small>Approval stays on this device</small></article>
           </div>
 
@@ -100,7 +101,7 @@
 
         <section class="page" id="page-report" aria-labelledby="report-title">
           <div class="page-title-row"><div><p class="eyebrow">A GENTLE CHECK-IN</p><h1 id="report-title">Weekly report</h1><p class="subheading" id="report-dates">A look at the ideas you've saved this week.</p></div><span class="report-badge">Updated just now</span></div>
-          <div class="report-banner"><div class="report-spark">✦</div><div><h2>Small steps count.</h2><p>This report uses only drafts saved in this browser. No channel data is connected.</p></div></div>
+          <div class="report-banner"><div class="report-spark">✦</div><div><h2>Small steps count.</h2><p>Draft activity is local unless account sync is connected. Channel analytics appear after the weekly workflow runs.</p></div></div>
           <div class="stats-grid report-stats">
             <article class="stat-card"><span class="stat-icon mint">▤</span><div class="stat-label">Ideas this week</div><strong id="report-created">0</strong><small>Created in the last 7 days</small></article>
             <article class="stat-card"><span class="stat-icon peach">◷</span><div class="stat-label">Waiting for review</div><strong id="report-review">0</strong><small>Parent review is always needed</small></article>
@@ -110,6 +111,11 @@
             <article class="panel"><div class="panel-heading"><div><p class="eyebrow">YOUR RHYTHM</p><h2>Ideas by day</h2></div><span class="soft-label">Last 7 days</span></div><div id="week-chart" class="week-chart"></div></article>
             <article class="panel values-panel"><p class="eyebrow">A KIND REMINDER</p><h2>Keep it safe & sweet</h2><ul><li>Check facts with a trusted source.</li><li>Keep names, faces and personal details private.</li><li>Watch the finished video together before sharing.</li></ul></article>
           </div>
+          <article class="panel channel-panel">
+            <div class="panel-heading"><div><p class="eyebrow">CONNECTED YOUTUBE CHANNEL</p><h2>Last weekly channel report</h2></div><button class="small-action" id="refresh-report">Refresh</button></div>
+            <p class="channel-report-note" id="channel-report-note">Connect your account and complete the secure setup to view channel analytics here.</p>
+            <div class="channel-metrics" id="channel-metrics"></div>
+          </article>
         </section>
       </main>
     </div>
@@ -128,6 +134,19 @@
         </div>
         <p class="form-note">This creates a planning draft only. It will not make a video or upload anything.</p>
         <div class="dialog-actions"><button type="button" class="button button-secondary" id="cancel-dialog">Cancel</button><button type="submit" class="button button-primary">Save draft <span>→</span></button></div>
+      </form>
+    </dialog>
+    <dialog id="account-dialog" aria-labelledby="account-title">
+      <form id="account-form" method="dialog">
+        <div class="dialog-header"><div><p class="eyebrow">PRIVATE ACCOUNT SYNC</p><h2 id="account-title">Connect your workspace</h2></div><button class="close-button" type="button" id="close-account" aria-label="Close">×</button></div>
+        <p class="account-explanation">Add your Supabase project URL and public anon key, then use your email magic link. The public key is safe to use here only with the included row-level security policies. Do not enter GitHub, YouTube, or service-role credentials.</p>
+        <div class="form-grid">
+          <label class="full-field">Supabase project URL<input id="supabase-url" type="url" required placeholder="https://your-project.supabase.co"></label>
+          <label class="full-field">Supabase public anon key<input id="supabase-anon-key" required autocomplete="off" placeholder="Public anon key only"></label>
+          <label class="full-field">Your email<input id="account-email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+        </div>
+        <p class="account-session" id="account-session">Drafts stay on this device until you connect an account.</p>
+        <div class="dialog-actions"><button type="button" class="button button-secondary" id="sign-out" hidden>Sign out</button><button type="button" class="button button-secondary" id="save-account-config">Save project settings</button><button type="button" class="button button-primary" id="send-magic-link">Send magic link</button></div>
       </form>
     </dialog>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
